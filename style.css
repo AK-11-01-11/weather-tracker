@@ -1,0 +1,68 @@
+/* --- 1. Base Setup & Font --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6; 
+    color: #333;
+    display: flex; justify-content: center; padding-top: 50px; min-height: 100vh;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* --- 2. The Main App Card --- */
+.container {
+    background: white; padding: 30px; border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 450px;
+    transition: background-color 0.4s;
+}
+h1 { text-align: center; font-size: 26px; color: inherit; margin-bottom: 5px; }
+#counter { text-align: center; font-weight: bold; color: #7f8c8d; margin-bottom: 20px; font-size: 14px; }
+
+/* --- 3. Input Area --- */
+.input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+#habitInput {
+    flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; outline: none;
+    transition: background-color 0.4s, color 0.4s;
+}
+#habitInput:focus { border-color: #3498db; }
+
+/* --- 4. General Buttons --- */
+button { cursor: pointer; border: none; border-radius: 6px; padding: 10px 15px; font-size: 14px; font-weight: bold; color: white; transition: 0.2s; }
+button:hover { opacity: 0.8; }
+.input-group button { background-color: #3498db; }
+
+/* --- 5. The Habit List & Items --- */
+ul { list-style-type: none; }
+li {
+    background: white; border: 1px solid #eee; padding: 10px 15px; margin-bottom: 10px;
+    border-radius: 8px; display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.4s ease;
+}
+li div { display: flex; gap: 5px; align-items: center; }
+
+/* The Star Button */
+.star-btn {
+    background: transparent !important; color: #ccc; font-size: 22px; padding: 0 5px 0 0; margin: 0;
+}
+.star-btn:hover { transform: scale(1.2); opacity: 1; }
+.priority .star-btn {
+    color: #f1c40f; /* Bright Gold */
+    text-shadow: 0 0 5px rgba(241, 196, 15, 0.4); /* Subtle glow */
+}
+
+/* Done and Delete Buttons */
+.done-btn { background-color: #4CAF50; }
+.delete-btn { background-color: #ff4444; }
+
+/* --- 6. The "Completed" States --- */
+.habit-completed { background-color: #e8f5e9 !important; border-color: #c8e6c9 !important; }
+.done { text-decoration: line-through; color: #a5d6a7; font-style: italic; }
+
+/* --- 7. DARK MODE --- */
+body.dark-mode { background-color: #1a1a1a; color: #ffffff; }
+.dark-mode .container { background-color: #2d2d2d; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }
+.dark-mode #habitInput { background-color: #3d3d3d; color: white; border-color: #555; }
+.dark-mode li { background-color: #3d3d3d; border-color: #555; color: white; }
+.dark-mode .habit-completed { background-color: #1b3a1b !important; border-color: #2e592e !important; }
+.dark-mode .done { color: #5c8a5c; }
+.dark-mode .star-btn { color: #555; } /* Darker grey for un-starred items */
+.dark-mode .priority .star-btn { color: #f1c40f; } /* Keeps gold in dark mode */
